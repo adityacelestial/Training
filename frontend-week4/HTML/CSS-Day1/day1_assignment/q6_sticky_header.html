@@ -1,0 +1,68 @@
+<!-- Q6. Positioning Playground — Sticky Header, Tooltip & Fixed Button
+
+Topics: position (static, relative, absolute, fixed, sticky), z-index
+
+Problem Statement:
+
+Build a single page that demonstrates all five CSS position values in practical scenarios: (a) A sticky navigation bar that stays at the top when scrolling. (b) A product card with a "Sale" badge positioned absolutely in the top-right corner. (c) A tooltip that appears on hover over an info icon, positioned absolutely relative to the icon's parent. (d) A fixed "Back to Top" button in the bottom-right corner. (e) Normal static content for the rest of the page body.
+
+Constraints:
+
+• The page must have enough content to scroll (at least 3 full viewport heights)
+
+• Sticky nav: must use position: sticky with top: 0
+
+• Sale badge: parent card must be position: relative; badge must be position: absolute
+
+• Tooltip: hidden by default, shown on :hover using visibility or opacity transition
+
+• Fixed button: must remain visible at all times during scroll
+
+• Use z-index appropriately to prevent overlap issues
+
+• All positioning must be done with CSS only — no JavaScript -->
+
+<html>
+    <head>
+        <title>Sticky</title>
+    </head>
+    <style>
+        nav {
+            position:sticky;
+            top:0;
+            background-color:white;
+        }
+        .parent {
+            position:relative;
+            width:300px;
+            height:300px;
+            background-color:green;
+        }
+        .child{
+            position:absolute;
+            width:100px;
+            height:100px;
+            background-color:yellow;
+            top:0;
+            right:0;
+        
+        }
+    </style>
+    <body>
+        <nav>
+            <li>Lorem, ipsum dolor.</li>
+            <li>Lorem, ipsum dolor.</li>
+            <li>Lorem, ipsum dolor.</li>
+            <li>Lorem, ipsum dolor.</li>
+        </nav>
+        <p id="top">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt quia perferendis corporis nam nemo ullam quasi vero esse atque corrupti ab sint consectetur est mollitia facilis, vitae sed, debitis voluptatibus aliquid voluptates unde ex dolore dolorem. A et aspernatur, quam non reiciendis nulla illum, vel mollitia, laudantium doloribus ea incidunt odio. Recusandae nobis consequuntur labore ut cupiditate sunt modi, cumque ratione? Saepe commodi ipsa dolores cupiditate earum recusandae, non possimus labore, libero porro nostrum iure. Eligendi molestias est consequatur excepturi similique aperiam labore sint officia tempora id vitae voluptatibus reprehenderit assumenda expedita nesciunt neque impedit nam facere, placeat delectus sit voluptatem illum. Distinctio pariatur sint culpa illum quam blanditiis cupiditate? Temporibus sit ipsa minima praesentium consectetur dolore vero nihil non, voluptate deserunt eius vitae a distinctio id illo quidem inventore aperiam laborum. Magni, accusantium? Aspernatur, excepturi tempore cum atque culpa, possimus cumque ex eos ab veniam eius aperiam vel non debitis eveniet laudantium temporibus! Voluptates culpa quis tempore! Sunt, culpa. Neque ullam quaerat impedit corporis numquam adipisci ad, est harum doloribus eligendi odio repellat quisquam nobis esse distinctio cum fugiat natus temporibus quibusdam. Pariatur at reprehenderit, consequuntur, porro rerum vel est officiis ea perferendis aliquam nam commodi nulla doloribus ex maxime soluta molestias dolorem, reiciendis ducimus tempore quisquam vero asperiores! Sint, blanditiis ipsum distinctio quaerat ea dolore molestiae obcaecati cumque quam non recusandae corporis eos sit similique cum, ducimus quo! Similique rerum alias quod officia voluptates adipisci quaerat eligendi optio ducimus. Ad deserunt repellat tempora quae, eos atque perferendis eligendi optio quisquam dolore nostrum tenetur architecto voluptate facere obcaecati hic minus nulla beatae. Quas ipsum aut enim iure recusandae nulla! Hic molestias odit voluptatibus explicabo perspiciatis aspernatur eius sit voluptate, harum earum, officia doloremque sunt expedita in. Vero labore commodi officia recusandae nihil quod dicta veniam id, modi dolorum in voluptas nostrum amet quia nisi nemo obcaecati dolorem est! Fugiat aliquam dolor illum quidem quos amet. Consectetur laborum voluptas repellat ducimus dignissimos, et illo aperiam autem libero in dicta nemo asperiores corporis excepturi assumenda labore impedit illum necessitatibus eum nobis temporibus laudantium totam! Numquam necessitatibus, corporis quam modi architecto esse consectetur tempora vero, eum ipsam doloribus in hic beatae. Ipsam, ab quo accusamus rerum necessitatibus minus consequatur consectetur tenetur amet cupiditate adipisci? Laboriosam asperiores facilis, iste quia culpa doloremque voluptas perferendis maiores dignissimos eius animi facere natus unde officia voluptatibus ad quae tempore consectetur repellendus nam numquam consequuntur eos porro. Enim beatae dicta soluta distinctio alias saepe sequi, odit itaque quos facilis, voluptatibus quia minima hic tempore cum obcaecati commodi, sit dolores? Facilis earum culpa aliquid libero doloremque soluta rem! Suscipit non quo dignissimos architecto odio laudantium fugit mollitia quibusdam totam? Reiciendis tenetur aut illo quasi. Error perferendis asperiores ipsa assumenda incidunt eaque ratione vitae cupiditate nisi quas commodi sint aut optio doloremque nam tempore, eveniet soluta veritatis sed, reprehenderit officia porro similique nihil non. Nihil iusto esse praesentium similique temporibus modi eius quibusdam aliquam quam omnis ipsam facere error, velit porro doloremque dolorum dicta quo illum nobis culpa tempora? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Architecto adipisci tenetur alias cumque esse. Harum distinctio incidunt earum at, illum ex officia necessitatibus dolorum tempore suscipit alias ratione debitis, minima fuga maiores unde, nam officiis. Dolores rem nisi similique soluta quibusdam commodi velit quasi, ipsum incidunt aspernatur repudiandae praesentium voluptate totam delectus et fuga iure tempora! Impedit alias rerum perferendis possimus excepturi vitae illo doloribus saepe voluptatibus dolorum quasi commodi placeat reprehenderit molestiae, totam quisquam distinctio corrupti architecto. At velit voluptatibus dignissimos! Enim dolor, autem quasi aut nisi similique maiores alias rerum atque repudiandae dolores labore minima iusto eius? Ducimus magni impedit architecto aspernatur saepe necessitatibus, possimus explicabo perferendis quam nesciunt odit asperiores nulla enim ipsam eveniet earum minima rem molestias error voluptates numquam quasi excepturi dignissimos. Voluptatibus repellat asperiores iure sunt eius quos, corporis ducimus mollitia repellendus alias quia tempore rem aspernatur earum distinctio, voluptate ullam ipsam sequi. Dicta mollitia ipsam error aut odio necessitatibus quam est doloremque, rem incidunt doloribus voluptatibus? Aperiam illo architecto sapiente error eligendi optio! Consequuntur deserunt, laboriosam quas eveniet reiciendis necessitatibus totam amet et consectetur odio, id eaque? Obcaecati alias accusantium rem minima quas voluptas maxime! Obcaecati quibusdam aliquam laudantium consequatur. Quia, illum beatae!</p>
+
+        <div class="parent">
+            product card
+            <div class="child">salebadge</div>
+        </div>
+
+        <a href="#"><button>BBack to top</button></a>
+        
+    </body>
+</html>

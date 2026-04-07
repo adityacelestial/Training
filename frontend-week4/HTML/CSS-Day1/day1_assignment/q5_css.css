@@ -1,0 +1,37 @@
+.item{
+    font: size 16px;
+    color: gray;
+}
+
+.highlight {
+    color:blue;
+}
+
+#special{
+    color:red;
+    font-weight:bold;
+}
+
+.item:nth-child(even) {
+    background-color: yellow;
+}
+.item:nth-child(odd) {
+    background-color: lightgray;
+}
+
+.item:first-child {
+    font-size:20px;
+    text-transform:uppercase;
+}
+.item:last-child {
+    font-style:italic
+}
+
+.item:hover{
+    text-decoration: underline;
+    transform:scale(1.2)
+}
+body{
+    width:500px;
+    margin-left:300px;
+}

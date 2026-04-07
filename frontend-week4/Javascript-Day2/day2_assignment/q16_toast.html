@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toast Notification System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      margin-bottom: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    /* Toast container */
+    .toast-wrapper {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 250px;
+    }
+
+    /* Toast */
+    .toast {
+      border: 1px solid #ccc;
+      background: #fff;
+      padding: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .toast.hide {
+      animation: fadeOut 0.3s ease forwards;
+    }
+
+    .toast.success { border-left: 5px solid green; }
+    .toast.error { border-left: 5px solid red; }
+    .toast.warning { border-left: 5px solid orange; }
+    .toast.info { border-left: 5px solid blue; }
+
+    .toast-close {
+      position: absolute;
+      top: 5px;
+      right: 8px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 16px;
+    }
+
+    /* Progress bar */
+    .toast-progress {
+      height: 4px;
+      background: #ddd;
+      margin-top: 8px;
+    }
+
+    .toast-progress span {
+      display: block;
+      height: 100%;
+      background: black;
+      width: 100%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Toast Notification System</h1>
+
+  <div class="controls">
+    <button data-type="success">Success</button>
+    <button data-type="error">Error</button>
+    <button data-type="warning">Warning</button>
+    <button data-type="info">Info</button>
+    <button data-type="persistent">Persistent</button>
+  </div>
+
+  <div id="toastWrapper" class="toast-wrapper"></div>
+
+  <script src="q16_toast.js"></script>
+
+</body>
+</html>

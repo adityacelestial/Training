@@ -1,0 +1,77 @@
+<!-- Coding Questions
+
+• Build a registration form with fields: name, email, password, age, phone, gender (radio),
+ interests (checkboxes), and a bio (textarea). Add appropriate HTML5 validation.
+
+• Create a form with <select> dropdowns for country and state, 
+    where the state options change based on country (using <optgroup> or placeholder approach).
+
+• Build a search form with a <datalist> for auto-suggestions.
+
+• Create a contact form with validation: required fields, email format, phone pattern,
+ and message minimum length. -->
+
+<html>
+    <body>
+        <h3>USer registration form</h3>
+        <form>
+            <label>Name:</label>
+            <input type="text" /><br>
+            <label>Email:</label>
+            <input type="email" /><br>
+            <label>Password</label>
+            <input type="password"/><br>
+            <label>Age</label>
+            <input type="number"/><br>
+            <label>Phone</label>
+            <input type="tel" /><br>
+            <label>Gender</label>
+            
+            
+            <input type="radio" id="male" name="gender" />
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" />
+            <label for="female">Female</label>
+            <br>
+
+            <label>Select Country</label>
+            <select name="country">
+                <option value="india">India</option>
+                <option value="usa">USA</option>
+            </select>
+            <label>Select state</label>
+            <select>
+                <optgroup label="india">
+                    <option value="ap">AP</option>
+                    <option value="tn">TN</option>
+                    <option value="karnataka">Karnataka</option>
+                    <option value="kerala">Kerala</option>
+                </optgroup>
+                <optgroup label="usa">
+                    <option class="texas">Texas</option>
+                    <option class="newyork">Newyork</option>
+                    <option class="california">CAlifornia</option>
+                    <option class="florida">Florida</option>
+                    <option class="alaska">Alaska</option>
+                </optgroup>
+            </select>
+            <br>
+            <button>Submit</button>
+        </form>
+        <h2>Contact Information</h2>
+        <form>
+
+            <label>email</label>
+            <input type="email" required />
+
+            <label>Phone</label>
+            <input type="tel"nrequired/>
+            <br>
+            <label>Message:</label>
+            <textarea name="message" minlength="10" maxlength="200" required></textarea>
+            <button onclick="submit">Submit</button>
+            
+        </form>
+    </body>
+</html>
+<!-- Create a contact form with validation: required fields, email format, phone pattern, and message minimum length. -->

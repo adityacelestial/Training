@@ -1,0 +1,67 @@
+<!-- Q4. Event Delegation — Dynamic Todo List
+
+Topics: Event Delegation, event.target, closest, data attributes, DOM Manipulation
+
+
+Problem Statement:
+
+Build a todo list with a single event listener on the parent <ul>. Support: adding new items (input + button), toggling completion (click on text), deleting items (click on a delete button inside the <li>), and editing items (double-click to make inline editable). All items are added dynamically.
+
+
+Input:
+
+<input id="todo-input" placeholder="Add todo..." />
+
+<button id="add-btn">Add</button>
+
+<ul id="todo-list"></ul>
+
+
+Expected Output:
+
+// Adding "Buy groceries" creates <li data-id="1">Buy groceries <button>X</button></li>
+
+// Clicking text toggles .completed class
+
+// Clicking X removes the <li>
+
+// Double-clicking text replaces it with an <input> for editing
+
+
+Constraints:
+
+• Single event listener on #todo-list (event delegation)
+
+• Use event.target.closest() to identify which element was clicked
+
+• Use data-id attributes for identifying items
+
+• Toggle .completed class on click
+
+• Remove item on delete button click
+
+• Double-click to enter edit mode (replace text with input, save on Enter/blur)
+
+• Prevent adding empty todos -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="q4_todo.js" defer></script>
+    <style>
+        .completed {
+            color:green;
+        }
+    </style>
+</head>
+<body>
+    
+    <input type="text" placeholder="Add Todo...." id="todo-input"/>
+    <button id="add-btn">Add</button>
+    <ul id="todo-list"></ul>
+
+</body>
+</html>

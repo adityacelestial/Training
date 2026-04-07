@@ -1,0 +1,85 @@
+<!-- Q2. Accessible Registration Form with HTML5 Validation 
+Topics: Forms, Input Types, Validation Attributes, Accessibility 
+Problem Statement: 
+Build a user registration form with the following fields: Full Name, Email, Password, Confirm 
+Password, Date of Birth, Phone Number, Gender (radio buttons), Skills (checkboxes: HTML, 
+CSS, JavaScript, Python), Bio (textarea), and a Profile Picture upload. Apply HTML5 validation 
+to all fields. 
+Validation Requirements: 
+• Full Name: required, minimum 3 characters 
+• Email: required, must be valid email format (use type='email') 
+• Password: required, minimum 8 characters, must include pattern for at least one 
+uppercase, one lowercase, and one digit 
+• Phone: required, pattern for 10-digit number 
+• Date of Birth: required, must not be a future date (use max attribute) 
+• Gender: required (at least one radio must be selected) 
+• Skills: at least one checkbox should be selected (validate with HTML structure) 
+• Bio: optional, max 500 characters 
+• Profile Picture: accept only .jpg, .png, .webp files 
+Constraints: 
+• Every input must have an associated <label> using the for attribute 
+• Group related inputs with <fieldset> and <legend> 
+• Use appropriate input types: text, email, password, date, tel, radio, checkbox, file, 
+textarea 
+• Use HTML5 validation attributes: required, minlength, maxlength, pattern, min, max, 
+accept 
+• Do NOT use JavaScript for validation — HTML5 only 
+• Form must be keyboard-navigable (proper tab order)  -->
+
+<html>
+    <body>
+        <h2>User Registration Form</h2>
+        <form>
+            <label for="fullname">Full Name:</label>
+            <input type="text" name="fullname" minlength=3/>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" />
+
+            <label for="password">password:</label>
+            <input type="password" name="password" minlength="8" 
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"/>   
+
+            <label for="confirmpassword">Confirm Password:</label>
+            <input type="password" name="confirmpassword"/>
+            
+            <label for="dob">Date Of Birth:</label>
+            <input type="date" name="DOB" max="2026-03-31"/>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" name="phone" pattern="(?=.*\d).{8,}"/>
+
+            <label>Gender</label>
+            <input type="radio" name="gender" value="male" required/>
+            <label for="male">Male</label>
+
+            <input type="radio" name="gender" value="female" required/>
+            <label for="female">Female</label>
+            <br>
+            <label>Skills:</label>
+
+            <label>
+                <input name="skill" value="html" type="checkbox"/>
+                HTML
+            </label>
+                        <label>
+                <input name="skill" value="css" type="checkbox"/>
+                css
+            </label>
+                        <label>
+                <input name="skill" value="js" type="checkbox"/>
+                JavaScript
+            </label>
+                        <label>
+                <input name="skill" value="python" type="checkbox"/>
+                Python
+            </label>
+            <br>
+            <label for="bioinfo">Bio:</label>
+            <textarea name="bioinfo" maxlength="500"></textarea>
+            <br>
+            <label>Upload an Image:</label>
+            <input type="file" accept=".jpg .png .webp" id="profile_pic" name="profilepic" required/>
+        </form>
+    </body>
+</html>

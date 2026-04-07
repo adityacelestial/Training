@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Propagation Playground</title>
+</head>
+<body>
+
+  <h2>Event Propagation Playground</h2>
+
+  <div id="grandparent">
+    Grandparent
+    <div id="parent">
+      Parent
+      <button id="child">Click Me</button>
+    </div>
+  </div>
+
+  <br>
+
+  <label>
+    <input type="checkbox" id="stop-prop">
+    Stop Propagation on Parent
+  </label>
+
+  <br>
+
+  <label>
+    <input type="checkbox" id="stop-imm">
+    Stop Immediate on Parent
+  </label>
+
+  <script src="q5_bubbling.js"></script>
+</body>
+</html>

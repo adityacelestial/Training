@@ -1,0 +1,146 @@
+<!-- Q14. Animated Loading States 
+Topics: @keyframes, animation, transform, transition 
+Problem Statement: 
+Create a page that showcases four different CSS-only loading animations: (a) A spinning circle 
+(border spinner), (b) Three bouncing dots, (c) A pulsing skeleton screen (content placeholder), 
+(d) A horizontal progress bar that fills from 0% to 100% and repeats. 
+Constraints: 
+• Each animation must use @keyframes with meaningful names 
+• Spinner: use border with one transparent side + rotate 360deg 
+• Bouncing dots: use animation-delay to stagger the three dots 
+• Skeleton screen: use a gradient animation (shimmer effect) moving left to right 
+• Progress bar: use width animation from 0% to 100% with ease timing 
+• All animations must use transform and opacity where possible (GPU-friendly properties) 
+• No JavaScript — pure CSS animations 
+• Add animation-iteration-count: infinite where appropriate  -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Loading Animations</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* ---------------------------------------
+           1. SPINNING BORDER CIRCLE
+        ----------------------------------------*/
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #ddd;
+            border-top-color: #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* ---------------------------------------
+           2. BOUNCING DOTS
+        ----------------------------------------*/
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background: #333;
+            border-radius: 50%;
+            animation: bounce 0.6s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.1s; }
+        .dot:nth-child(3) { animation-delay: 0.2s; }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        /* ---------------------------------------
+           3. SKELETON SHIMMER LOADER
+        ----------------------------------------*/
+        .skeleton {
+            width: 300px;
+            height: 150px;
+            border-radius: 10px;
+            background: linear-gradient(
+                90deg,
+                #e0e0e0 0%,
+                #f5f5f5 50%,
+                #e0e0e0 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ---------------------------------------
+           4. PROGRESS BAR
+        ----------------------------------------*/
+        .progress-container {
+            width: 300px;
+            height: 12px;
+            background: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #4CAF50;
+            animation: fillBar 2s infinite ease;
+        }
+
+        @keyframes fillBar {
+            0%   { width: 0%; transform: translateX(0); }
+            100% { width: 100%; transform: translateX(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>1. Spinning Circle Loader</h2>
+    <div class="spinner"></div>
+
+    <h2>2. Bouncing Dots</h2>
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <h2>3. Skeleton Screen Shimmer</h2>
+    <div class="skeleton"></div>
+
+    <h2>4. Progress Bar Loader</h2>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+
+</body>
+</html>

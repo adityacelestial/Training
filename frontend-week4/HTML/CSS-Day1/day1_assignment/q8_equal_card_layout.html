@@ -1,0 +1,106 @@
+<!-- Q8. Equal-Height Card Layout with Flexbox 
+Topics: Flexbox, flex-grow, flex-basis, flex-wrap, gap 
+Problem Statement: 
+Create a responsive card grid displaying 6 product cards. Each card has: an image placeholder 
+(colored div), a title, a description of varying length, a price, and an "Add to Cart" button. All 
+cards in the same row must be equal height, and the button must always be pinned to the 
+bottom of each card regardless of description length. 
+Expected Layout: 
+Desktop (>1024px):  3 cards per row 
+Tablet (768-1024px): 2 cards per row 
+Mobile (<768px):     1 card per row 
+Constraints: 
+• Cards must use display: flex with flex-direction: column 
+• The description area must use flex-grow: 1 to push the button to the bottom 
+• Use flex-wrap on the container for responsive behavior 
+• Use gap for spacing between cards (no margin hacks) 
+• Card width must be set using flex-basis or flex shorthand 
+• All cards in a row must be the same height (Flexbox default behavior) 
+• Add box-shadow and hover transform for visual polish -->
+
+<html>
+    <head>
+        <title>Equal Height Cards</title>
+        <style>
+            .products {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                    }
+
+                    .product {
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1 1 calc(33.333% - 20px);
+                    background-color: lightblue;
+                    }
+
+                    @media (max-width: 1024px) {
+                    .product {
+                        flex: 1 1 calc(50% - 20px);
+                    }
+                    }
+
+                    @media (max-width: 768px) {
+                    .product {
+                        flex: 1 1 100%;
+                    }
+                }
+        </style>
+
+    </head>
+    <body>
+        <div class="products">
+            <div class="product">
+                <div>
+                    <h3>Title</h3>
+                    <p class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto tempore quasi eaque nam ducimus minus? Ipsum dignissimos mollitia in quis laborum laboriosam eius ea? Inventore quasi, molestiae placeat nam rerum tempora quidem earum voluptatum expedita dolorem quae laudantium laboriosam velit maiores id explicabo nisi officia facilis quaerat ex doloremque quo?</p>
+                    <p>Price</p>
+                </div>
+                <button>Buy</button>
+            </div>
+            <div class="product">
+                <div>
+                    <h3>Title</h3>
+                    <p class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto tempore quasi eaque nam ducimus minus? Ipsum dignissimos mollitia in quis laborum laboriosam eius ea? Inventore quasi, molestiae placeat nam rerum tempora quidem earum voluptatum expedita dolorem quae laudantium laboriosam velit maiores id explicabo nisi officia facilis quaerat ex doloremque quo?</p>
+                    <p>Price</p>
+                </div>
+                <button>Buy</button>
+            </div>
+            <div class="product">
+                <div>
+                    <h3>Title</h3>
+                    <p class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto tempore quasi eaque nam ducimus minus? Ipsum dignissimos mollitia in quis laborum laboriosam eius ea? Inventore quasi, molestiae placeat nam rerum tempora quidem earum voluptatum expedita dolorem quae laudantium laboriosam velit maiores id explicabo nisi officia facilis quaerat ex doloremque quo?</p>
+                    <p>Price</p>
+                </div>
+                <button>Buy</button>
+            </div>
+            <div class="product">
+                <div>
+                    <h3>Title</h3>
+                    <p class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto tempore quasi eaque nam ducimus minus? Ipsum dignissimos mollitia in quis laborum laboriosam eius ea? Inventore quasi, molestiae placeat nam rerum tempora quidem earum voluptatum expedita dolorem quae laudantium laboriosam velit maiores id explicabo nisi officia facilis quaerat ex doloremque quo?</p>
+                    <p>Price</p>
+                </div>
+                <button>Buy</button>
+            </div>
+            <div class="product">
+                <div>
+                    <h3>Title</h3>
+                    <p class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto tempore quasi eaque nam ducimus minus? Ipsum dignissimos mollitia in quis laborum laboriosam eius ea? Inventore quasi, molestiae placeat nam rerum tempora quidem earum voluptatum expedita dolorem quae laudantium laboriosam velit maiores id explicabo nisi officia facilis quaerat ex doloremque quo?</p>
+                    <p>Price</p>
+                </div>
+                <button>Buy</button>
+            </div>
+            <div class="product">
+                <div>
+                    <h3>Title</h3>
+                    <p class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto tempore quasi eaque nam ducimus minus? Ipsum dignissimos mollitia in quis laborum laboriosam eius ea? Inventore quasi, molestiae placeat nam rerum tempora quidem earum voluptatum expedita dolorem quae laudantium laboriosam velit maiores id explicabo nisi officia facilis quaerat ex doloremque quo?</p>
+                    <p>Price</p>
+                </div>
+                <button>Buy</button>
+            </div>
+
+
+        </div> 
+    </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Notes App</title>
+    <!-- <link rel="stylesheet" href="styles.css" /> -->
+</head>
+<body>
+
+<h2>Notes App</h2>
+
+<div class="controls">
+    <input id="title" placeholder="Title" />
+    <input id="content" placeholder="Content" />
+    
+    <select id="color">
+        <option value="yellow">Yellow</option>
+        <option value="pink">Pink</option>
+        <option value="lightblue">Blue</option>
+        <option value="lightgreen">Green</option>
+    </select>
+
+    <button id="addBtn">Add Note</button>
+</div>
+
+<div class="controls">
+    <input id="search" placeholder="Search notes..." />
+    
+    <select id="sort">
+        <option value="date">Sort by Date</option>
+        <option value="title">Sort by Title</option>
+    </select>
+
+    <button id="exportBtn">Export JSON</button>
+    <input type="file" id="importFile" />
+</div>
+
+<p id="info"></p>
+
+<div id="notesContainer"></div>
+
+<script src="q10_local_storage.js"></script>
+</body>
+</html>

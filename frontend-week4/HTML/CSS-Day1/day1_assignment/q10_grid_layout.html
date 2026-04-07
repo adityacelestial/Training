@@ -1,0 +1,91 @@
+<!-- Q10. Dashboard Layout with Grid Areas 
+Topics: CSS Grid, grid-template-areas, grid-template-columns, grid-template-rows 
+Problem Statement: 
+Build a dashboard layout using CSS Grid with named grid areas. The layout has: a top header 
+(full width), a left sidebar (fixed 250px), a main content area (flexible), and a bottom footer (full 
+width). On mobile (<768px), all sections stack vertically in a single column. 
+Desktop Layout: 
++-------------------------------+ 
+|           HEADER              | 
++----------+--------------------+ 
+|          |                    | 
+| SIDEBAR  |      MAIN          | 
+|          |                    | 
++----------+--------------------+ 
+|           FOOTER              | 
++-------------------------------+ 
+Constraints: 
+• Use grid-template-areas for layout definition 
+• Sidebar: fixed 250px width; Main: 1fr (flexible) 
+• Header and Footer: span full width 
+• Minimum page height: 100vh 
+• On mobile (<768px): single column, sidebar appears above main content 
+• Add background colors to each section for visual clarity  -->
+<html>
+    <head>
+        <title>Basic Grid Template</title>
+        <style>
+            
+            .header {grid-area: header;}
+            .footer {grid-area: footer;}
+            .sidebar {grid-area: sidebar}
+            main {grid-area:main}
+
+
+            body {
+                display:grid;
+                grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+                grid-template-columns: 250px 1fr;
+                grid-template-rows:auto 1fr auto;
+            }
+            .header{
+                display:flex;
+                justify-content: center;
+                background-color: lightgreen;
+            }
+            .footer{
+                display:flex;
+                justify-content: center;
+                background-color:aquamarine
+            }
+            .sidebar {
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                background-color: aqua;
+            }
+            main{
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                background-color:lightsalmon
+
+            }
+            @media(max-width:768px) {
+                body {
+                    grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+                    grid-template-columns:1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <h1>Header</h1>
+        </header>
+        <div class="sidebar">
+            sidebar
+        </div>
+        <main><p>This is main content</p></main>
+        <footer class="footer">
+            <h1>Footer</h1>
+        </footer>
+    </body>
+</html>

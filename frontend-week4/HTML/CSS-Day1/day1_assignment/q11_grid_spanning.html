@@ -1,0 +1,94 @@
+<!-- Q11. Auto-Responsive Photo Gallery 
+Topics: CSS Grid, repeat(), auto-fill, minmax(), gap 
+Problem Statement: 
+Create a photo gallery that automatically adjusts the number of columns based on the available 
+space — without using media queries. Display at least 12 image placeholders (colored divs with 
+different background colors). Each card should be a minimum of 250px wide and expand to fill 
+available space. Some cards should span 2 columns or 2 rows to create visual variety. 
+Constraints: 
+• Use display: grid with repeat(auto-fill, minmax(250px, 1fr)) 
+• Use gap for consistent spacing 
+• At least 2 items must span 2 columns (grid-column: span 2) 
+• At least 1 item must span 2 rows (grid-row: span 2) 
+• Each card should have a fixed aspect ratio (use aspect-ratio or padding trick) 
+• No media queries allowed — the grid must be auto-responsive 
+• Add border-radius and hover zoom (transform: scale) transition on cards  -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto-Responsive Grid Gallery</title>
+
+    <style>
+        /* Colors for cards */
+        .card:nth-child(1)  { background-color: #FF6B6B; }
+        .card:nth-child(2)  { background-color: #6BCB77; }
+        .card:nth-child(3)  { background-color: #4D96FF; }
+        .card:nth-child(4)  { background-color: #FFD93D; }
+        .card:nth-child(5)  { background-color: #845EC2; }
+        .card:nth-child(6)  { background-color: #FF9671; }
+        .card:nth-child(7)  { background-color: #00C9A7; }
+        .card:nth-child(8)  { background-color: #C34A36; }
+        .card:nth-child(9)  { background-color: #0081CF; }
+        .card:nth-child(10) { background-color: #B0A8B9; }
+        .card:nth-child(11) { background-color: #F9F871; }
+        .card:nth-child(12) { background-color: #2C73D2; }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            gap: 15px;
+            padding: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+
+        /* Card styling */
+        .card {
+            aspect-ratio: 1 / 1;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover zoom */
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Spanning items */
+        .card:nth-child(3) {
+            grid-column: span 2;
+        }
+
+        .card:nth-child(7) {
+            grid-column: span 2;
+        }
+
+        .card:nth-child(5) {
+            grid-row: span 2;
+            aspect-ratio: auto; /* allow tall shape */
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="gallery">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+
+            <div class="card"></div> <!-- row span -->
+            
+            <div class="card"></div>
+            <div class="card"></div> <!-- col span -->
+            <div class="card"></div>
+
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+    </main>
+</body>
+</html>

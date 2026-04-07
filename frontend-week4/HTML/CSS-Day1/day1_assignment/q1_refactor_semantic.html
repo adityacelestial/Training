@@ -1,0 +1,85 @@
+<!-- Q1. Semantic Page Layout
+
+Topics: Semantic HTML, Document Structure, Accessibility
+
+Problem Statement:
+
+You are given a webpage built entirely with <div> elements. Refactor it into a fully semantic HTML5 page. The page must include: a site header with navigation, a hero section, a main content area with two article cards, a sidebar with related links, and a footer with copyright information. Every section must use appropriate semantic tags.
+
+Current Structure (to refactor):
+
+<div class="header">
+
+<div class="logo">TechBlog</div>
+
+<div class="nav">
+
+<div class="nav-item">Home</div>
+
+<div class="nav-item">Articles</div>
+
+<div class="nav-item">About</div>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="article">...</div>
+
+<div class="article">...</div>
+
+<div class="sidebar">...</div>
+
+</div>
+
+<div class="footer">...</div>
+
+Expected Output:
+
+A fully semantic HTML5 page using: <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>, <h1>–<h3>, <time>, <p>, and <a> tags. No <div> should be used where a semantic alternative exists.
+
+Constraints:
+
+• Use only semantic HTML5 tags — no <div> for structural layout
+
+• Include proper heading hierarchy (only one <h1>)
+
+• Each article must have its own <header> with a <time> element for the publish date
+
+• Navigation must use a <nav> with an unordered list of links
+
+• Add alt attributes to any images used -->
+
+<header>
+    <h1>TechBlog</h1>
+    <nav>
+        <ul>
+            <li class="nav-item"><a href="#home">Home</a></li>
+            <li class="nav-item"><a href="#article">Articles</a></li>
+            <li class="nav-item"><a href="#about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <header>
+        <time datetime="2026-03-31">
+            published
+        </time>
+        <article class="article1"></article>
+    </header>
+
+    <header>
+        <time datetime="2026-03-31">Published Date</time>
+
+        <article class="article2"></article>
+
+    </header>
+
+
+    <aside class="sidebar">...</aside>
+    <footer>...</footer>
+    
+</main>

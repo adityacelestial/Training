@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atmos — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip to main content (accessibility) -->
+  <a href="#cards-grid" class="skip-link">Skip to content</a>
+
+  <!-- Toast container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Spinner overlay -->
+  <div id="spinner" class="spinner-overlay" hidden aria-label="Loading weather data" role="status">
+    <div class="spinner__ring"></div>
+    <span class="spinner__label">Loading…</span>
+  </div>
+
+  <!-- App shell -->
+  <div class="app">
+
+    <!-- Sidebar: Favorites -->
+    <aside id="sidebar" class="sidebar" aria-label="Favorite cities">
+      <div class="sidebar__header">
+        <span class="sidebar__title">Favorites</span>
+        <button id="close-sidebar" class="btn-icon" aria-label="Close sidebar">✕</button>
+      </div>
+      <ul id="fav-list" class="fav-list" role="list" aria-label="Saved favorite cities">
+        <!-- Populated by JS -->
+      </ul>
+    </aside>
+
+    <!-- Main area -->
+    <main class="main" id="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar__brand">
+          <button id="sidebar-toggle" class="btn-icon topbar__menu" aria-label="Open favorites sidebar" aria-haspopup="true">☰</button>
+          <h1 class="topbar__logo">
+            <span class="logo__icon" aria-hidden="true">◈</span>
+            <span class="logo__text">Atmos</span>
+          </h1>
+        </div>
+
+        <!-- Search form -->
+        <div class="search-wrap" role="search">
+          <label for="search-input" class="sr-only">Search city</label>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Search city…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Enter city name to search weather"
+            aria-describedby="search-hint"
+          />
+          <button
+            id="search-btn"
+            class="search-btn"
+            aria-label="Search weather"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+          <span id="search-hint" class="sr-only">Press Enter or click the arrow to search</span>
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="btn-icon theme-toggle"
+          aria-label="Toggle theme"
+          title="Toggle light/dark mode"
+        >☀️</button>
+      </header>
+
+      <!-- Cards grid -->
+      <section
+        id="cards-grid"
+        class="cards-grid"
+        aria-label="Weather results"
+        aria-live="polite"
+      >
+        <!-- Populated by JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <script type="module" src="app.js"></script>
+
+  <script>
+    // Sidebar overlay click to close
+    document.getElementById('sidebar-overlay').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('sidebar--open');
+    });
+
+    
+    document.getElementById('sidebar').addEventListener('transitionend', (e) => {
+      if (e.target === document.getElementById('sidebar')) {
+        const isOpen = document.getElementById('sidebar').classList.contains('sidebar--open');
+        document.getElementById('sidebar-overlay').style.display = isOpen ? 'block' : 'none';
+      }
+    });
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar-overlay').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

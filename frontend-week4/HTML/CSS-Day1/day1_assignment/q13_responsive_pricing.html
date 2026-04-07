@@ -1,0 +1,82 @@
+<!-- Q13. Responsive Pricing Table 
+Topics: Flexbox/Grid, Media Queries, Transitions, Mobile-First 
+Problem Statement: 
+Build a responsive pricing table with 3 tiers: Basic, Pro, and Enterprise. Each tier card shows: 
+plan name, monthly price, a list of features (with checkmarks for included and X marks for 
+excluded), and a CTA button. The "Pro" card should be visually highlighted (larger, different 
+background, "Popular" badge). Write the CSS mobile-first. 
+Expected Layout: 
+Mobile (<768px):   Cards stacked vertically, full width 
+Tablet (768-1024):  Cards in a row, Pro card slightly elevated 
+Desktop (>1024px):  Cards in a row, Pro card 10% larger (transform: scale) 
+Constraints: 
+• CSS must be written mobile-first (base styles for mobile, min-width queries for larger 
+screens) 
+• Use Flexbox or Grid for the card row layout 
+• Pro card must have a "Popular" badge using CSS ::before or position: absolute 
+• CTA button must have hover transition (background-color, box-shadow, transform) 
+• Feature list must use CSS for checkmark (✓) and X mark (✗) icons via ::before pseudo
+element 
+• Typography must scale using clamp() for the price display 
+• All spacing and colors must use CSS variables defined in :root -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pricing Table</title>
+  <link rel="stylesheet" href="q13_Css.css">
+</head>
+<body>
+
+<section class="pricing">
+
+  <!-- BASIC -->
+  <div class="card">
+    <h2>Basic</h2>
+    <p class="price">$9<span>/mo</span></p>
+
+    <ul class="features">
+      <li class="included">1 User</li>
+      <li class="included">Basic Support</li>
+      <li class="excluded">Analytics</li>
+      <li class="excluded">Custom Domain</li>
+    </ul>
+
+    <button>Choose Plan</button>
+  </div>
+
+  <!-- PRO (Highlighted) -->
+  <div class="card pro">
+    <h2>Pro</h2>
+    <p class="price">$29<span>/mo</span></p>
+
+    <ul class="features">
+      <li class="included">5 Users</li>
+      <li class="included">Priority Support</li>
+      <li class="included">Analytics</li>
+      <li class="excluded">Custom Domain</li>
+    </ul>
+
+    <button>Choose Plan</button>
+  </div>
+
+  <!-- ENTERPRISE -->
+  <div class="card">
+    <h2>Enterprise</h2>
+    <p class="price">$99<span>/mo</span></p>
+
+    <ul class="features">
+      <li class="included">Unlimited Users</li>
+      <li class="included">24/7 Support</li>
+      <li class="included">Analytics</li>
+      <li class="included">Custom Domain</li>
+    </ul>
+
+    <button>Choose Plan</button>
+  </div>
+
+</section>
+
+</body>
+</html>

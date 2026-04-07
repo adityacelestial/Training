@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Infinite Scroll (Throttle + Observer)</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 15px;
+    }
+
+    #container {
+      max-width: 600px;
+      margin: auto;
+      padding: 10px;
+    }
+
+    .post {
+      background: #fff;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #loader, #end, #error {
+      text-align: center;
+      padding: 15px;
+      display: none;
+    }
+
+    #loader { color: blue; }
+    #end { color: green; font-weight: bold; }
+    #error { color: red; }
+
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #sentinel {
+      height: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Infinite Scroll</h1>
+
+<div id="container"></div>
+
+<div id="loader">Loading...</div>
+
+<div id="error">
+  Failed to load posts<br>
+  <button id="retry">Retry</button>
+</div>
+
+<div id="end">All posts loaded</div>
+
+<div id="sentinel"></div>
+
+<script src="q14_debounce.js">
+
+</script>
+
+</body>
+</html>

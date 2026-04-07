@@ -1,0 +1,92 @@
+<!-- Q3. Data Table with Merged Cells & Accessibility 
+Topics: Tables, colspan, rowspan, Accessibility, scope 
+Problem Statement: 
+Create a quarterly sales report table for a company with 3 products (Alpha, Beta, Gamma) 
+across 4 quarters (Q1–Q4). The table must include: a caption, column headers for each quarter, 
+row headers for each product, merged cells for a "Total" row spanning all quarters, and a 
+<tfoot> showing grand totals. Use the scope attribute on all header cells. 
+Expected Output: 
+A table showing products as rows, quarters as columns, individual quarterly figures, per-product 
+totals, and an overall grand total in the footer. 
+Constraints: 
+• Use <caption>, <thead>, <tbody>, <tfoot>, <th>, <td> 
+• Use scope='col' on column headers and scope='row' on row headers 
+• Use colspan to span the grand total label across product columns 
+• All numeric data must be right-aligned using CSS 
+• Add alternating row colors with CSS (no inline styles) -->
+<html>
+    <head>
+        <style>
+            table {
+                border:1px solid black;
+            }
+            tr {
+                border:1px solid black;
+            }
+            td,th {
+                border:1px solid black
+            }
+            tr:nth-child(even) {
+                background-color:lightgray;
+            }
+        </style>
+    </head>
+    <body>
+
+        <table>
+    <caption>Quaterly Results</caption>
+    <thead>
+        <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Q1</th>
+            <th scope="col">Q2</th>
+            <th scope="col">Q3</th>
+            <th scope="col">Q4</th>
+            <th scope="col">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td scope="row">Alpha</td>
+            <td>100</td>
+            <td>200</td>
+            <td>300</td>
+            <td>400</td>
+            <td>1000</td>
+        </tr>
+        <tr>
+            <td scope="row">Beta</td>
+            <td>100</td>
+            <td>200</td>
+            <td>300</td>
+            <td>400</td>
+            <td>1000</td>
+            
+        </tr>
+        <tr>
+            <td scope="row">Gamma</td>
+            <td>100</td>
+            <td>200</td>
+            <td>300</td>
+            <td>400</td>
+            <td>1000</td>
+        </tr>
+         <tr>
+            <td scope="row">Gamma</td>
+            <td>100</td>
+            <td>200</td>
+            <td>300</td>
+            <td>400</td>
+            <td>1000</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="5">Total</th>
+            <td>3000</td>
+        </tr>
+    </tfoot>
+</table>
+
+    </body>
+</html>

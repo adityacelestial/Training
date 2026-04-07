@@ -1,0 +1,55 @@
+<!-- Q9. Sticky Footer Layout 
+Topics: Flexbox, min-height, flex-grow 
+Problem Statement: 
+Build a page layout with three sections: Header, Main Content, and Footer. The footer must 
+always stick to the bottom of the viewport even when the main content is short (less than one 
+viewport height). When content exceeds the viewport, the footer should be pushed below 
+naturally. 
+Constraints: 
+• Use min-height: 100vh on the body/wrapper with display: flex and flex-direction: column 
+• Main content must use flex-grow: 1 
+• Test with both short content (footer should be at bottom of viewport) and long content 
+(footer should scroll below) 
+• Do NOT use position: fixed or position: absolute on the footer 
+• Header height: auto, Footer height: auto  -->
+<html>
+    <head>
+        <title>Footer Below</title>
+        <style>
+            header {
+                background:lightblue;
+                padding:20px;
+                height:auto;
+            }
+            body {
+                margin:0;
+                min-height:100vh;
+                display:flex;
+                flex-direction:column;
+            }
+            main {
+                display:flex;
+                flex-grow:1;
+                background:lightcoral
+            }
+            footer {
+                background-color:lightgreen;
+                padding:20px;
+                height:auto;
+            }
+
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Header</h1>
+        </header>
+        <main>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Id sunt consequatur non commodi. Facere at enim magni consequuntur quas quibusdam quos quia eum provident, cum culpa mollitia dolorem, eaque quisquam saepe consectetur illo? Necessitatibus vel laborum nemo natus nostrum animi exercitationem nesciunt recusandae esse quis, aliquam modi eveniet obcaecati minus veniam, blanditiis reprehenderit eum non explicabo. Autem totam omnis saepe fuga sunt, facere, esse consectetur ipsum adipisci, officiis aut molestiae amet tempora at odio ipsa deserunt eveniet fugiat aperiam veniam commodi. Eligendi unde blanditiis sapiente ratione commodi facilis libero saepe eveniet omnis corporis! Vel, doloremque, rem facilis molestias est illo molestiae tempora consectetur laborum rerum consequatur magnam facere commodi debitis repellat neque assumenda natus illum sequi minima ipsam eius maiores! Nobis temporibus sed sit excepturi cupiditate libero quos atque iste. Ab perferendis soluta aliquam enim, deserunt saepe optio eos dicta fugit pariatur et, dignissimos eaque molestias suscipit, quae mollitia. Pariatur non, ab doloremque saepe nisi itaque temporibus harum, facilis ea earum inventore dolorem eum, quisquam dolores adipisci! Ipsa illum nulla corporis, cum ipsam quas repudiandae quidem eveniet, odio labore dolorum dolore quam sint quo eius, quisquam voluptatem sequi in qui pariatur architecto accusamus harum optio doloribus? Quidem nisi incidunt possimus praesentium est esse officiis sed totam magnam tenetur minus voluptates pariatur inventore laudantium eius quod quia quasi accusantium, deleniti consequuntur? Beatae quibusdam soluta aspernatur impedit quod cupiditate ad consequuntur enim labore quo deleniti harum, distinctio voluptas sapiente obcaecati provident. Consequuntur inventore eveniet doloribus sunt ut ab in accusamus sed porro odio, voluptas repellendus facere repellat soluta quia sit nihil odit error nulla laborum voluptatibus placeat, autem quis. Quas, accusantium. Animi perspiciatis mollitia praesentium fugit autem quae ipsum possimus repellat commodi doloribus delectus, quaerat beatae maiores tempore aliquid natus cumque eligendi facilis nesciunt ducimus accusantium explicabo repellendus impedit. Suscipit aspernatur deleniti eveniet quasi veniam! Deserunt magnam illo maiores optio suscipit ullam! Libero commodi nam consequuntur modi officiis cum perferendis! Totam recusandae sint veritatis iste neque deleniti, cum eligendi nesciunt natus repudiandae voluptatum blanditiis molestias ratione saepe qui inventore esse velit magnam officia. Adipisci veritatis amet quis illo, dicta reiciendis velit distinctio laborum placeat sequi sunt, dolores eligendi exercitationem ducimus iste. Inventore magnam odio ratione natus, error placeat perferendis facilis autem nulla. Sequi explicabo earum ipsa esse voluptas delectus illo expedita animi iusto, nostrum vitae sint sunt voluptatibus et rerum in! Enim fugit inventore iusto iure debitis aspernatur? Repudiandae ullam corporis rerum necessitatibus distinctio quas beatae, et autem, placeat quisquam minima eaque. Expedita eligendi, aut natus error, aspernatur assumenda adipisci veritatis tempore voluptatem ducimus pariatur reiciendis sapiente? Nostrum inventore in aperiam eum voluptas doloribus nam culpa, illum ex maxime rem quam. Dolore harum pariatur iusto enim quibusdam, sit dicta consequatur eum quae quis aut numquam laboriosam ullam id voluptates amet esse eius assumenda modi labore nesciunt facilis omnis quas magni. Facere libero deleniti distinctio accusamus magni! Fugit excepturi odit deserunt sed ipsum in alias necessitatibus, vel enim tempore eum perferendis? Optio aut quae dolor autem eum a doloribus dicta quo deserunt nihil.
+        </main>
+        <footer>
+            This is footer
+        </footer>
+
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!-- Q3. DOM Batch Operations with DocumentFragment
+
+Topics: DocumentFragment, Performance, createElement, requestAnimationFrame
+
+
+Problem Statement:
+
+Write a function renderList(containerId, items, batchSize) that renders a large list of items (10,000+) using DocumentFragment in batches via requestAnimationFrame to avoid blocking the main thread. Each item is a <li> with text and a data-id attribute.
+
+
+Input:
+
+const items = Array.from({ length: 10000 }, (_, i) => ({
+
+id: i + 1,
+
+text: `Item ${i + 1}`
+
+}));
+
+renderList("list-container", items, 500);
+
+
+Expected Output:
+
+// Renders 10,000 <li> elements in batches of 500
+
+// Progress: "Rendered 500/10000", "Rendered 1000/10000", ...
+
+// Total render time logged via performance.now()
+
+
+Constraints:
+
+• Use DocumentFragment for batched insertion
+
+• Use requestAnimationFrame to split rendering into chunks of batchSize
+
+• Show a progress indicator (e.g., "Rendered 500/10000")
+
+• Measure and log total render time using performance.now()
+
+• Compare performance: add a version without batching/fragment for contrast -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="list-container"></div>
+    <script src="q3_list_render.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!-- Q2. Live DOM Search Filter
+
+Topics: querySelector, textContent, classList.toggle, input event
+
+
+Problem Statement:
+
+Build a search filter component: given a list of card elements already in the DOM, attach an input event listener to a search field that shows/hides cards based on whether their title or description contains the search text (case-insensitive). Show a "No results found" message when no cards match.
+
+
+Input:
+
+<input id="search" placeholder="Search..." />
+
+<div id="cards">
+
+<div class="card"><h3>JavaScript Basics</h3><p>Learn variables and functions</p></div>
+
+<div class="card"><h3>CSS Grid</h3><p>Master grid layouts</p></div>
+
+<div class="card"><h3>React Hooks</h3><p>useState and useEffect</p></div>
+
+</div>
+
+<p id="no-results" class="hidden">No results found</p>
+
+
+Expected Output:
+
+// Typing "grid" shows only "CSS Grid" card
+
+// Typing "xyz" shows "No results found" message
+
+// Clearing input shows all cards again
+
+
+Constraints:
+
+• Use querySelectorAll to select cards
+
+• Use textContent (not innerHTML) for text comparison
+
+• Use classList.add/classList.remove to show/hide (not style.display)
+
+• Case-insensitive search
+
+• Show/hide the "No results" message based on match coun -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="q2_search_filter.js" defer></script>
+    <style>
+        #search {
+            display:grid;
+            grid-template-rows:1fr 1fr 1fr;
+        }
+        .card{
+            border:1px solid #ccc;
+            padding:10px;
+            margin:8px 0px;
+            border-radius:6px;
+        }
+        .hidden{
+            display:none
+        }
+        .show{
+            display:block
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+
+    <input id="search" placeholder="Search..." />
+
+<div id="cards">
+
+  <div class="card show">
+    <h3>JavaScript Basics</h3>
+    <p>Learn variables, data types, and functions</p>
+  </div>
+
+  <div class="card show">
+    <h3>CSS Grid</h3>
+    <p>Master grid layouts and responsive design</p>
+  </div>
+
+  <div class="card show">
+    <h3>React Hooks</h3>
+    <p>Understand useState and useEffect</p>
+  </div>
+
+  <div class="card show">
+    <h3>Node.js API</h3>
+    <p>Build backend services with Express</p>
+  </div>
+
+  <div class="card show">
+    <h3>HTML Forms</h3>
+    <p>Learn input fields, validation, and submission</p>
+  </div>
+
+  <div class="card show">
+    <h3>Flexbox Layout</h3>
+    <p>Create flexible and adaptive layouts</p>
+  </div>
+
+</div>
+
+<p id="no-results" class="hidden">No results found</p>
+    
+</body>
+</html>

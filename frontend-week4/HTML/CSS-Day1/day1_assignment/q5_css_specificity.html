@@ -1,0 +1,43 @@
+<!-- Q5. CSS Specificity Challenge 
+Topics: Selectors, Specificity, Cascade, Pseudo-classes 
+Problem Statement: 
+Create an HTML page with a list of 10 items. Using only CSS (no inline styles, no !important), 
+apply the following styles simultaneously. Your CSS must demonstrate that you understand 
+specificity by using progressively more specific selectors to override each other. 
+• All list items: font-size 16px, color gray 
+• Items with class '.highlight': color blue 
+• The item with id '#special': color red, font-weight bold 
+• Even items (using :nth-child): background light yellow 
+• Odd items (using :nth-child): background light gray 
+• First item (using :first-child): font-size 20px, text-transform uppercase 
+• Last item (using :last-child): font-style italic 
+• Items that are hovered: underline text, transform scale 1.02 
+Constraints: 
+• Do NOT use !important anywhere 
+• Do NOT use inline styles 
+• Write a CSS comment above each rule block explaining its specificity score (e.g., /* 
+Specificity: 0-1-1 */) 
+• Demonstrate at least one case where a more specific selector overrides a less specific 
+one  -->
+<html>
+    <head>
+        <title>
+            specificity
+        </title>
+        <link rel="stylesheet" href="q5_css.css">
+    </head>
+    <body>
+        <div class="allitems">
+            <div class="item">sample</div>
+            <div class="item highlight">sample</div>
+            <div class="item" id="special">sample</div>
+            <div class="item">sample</div>
+            <div class="item">sample</div>
+            <div class="item">sample</div>
+            <div class="item">sample</div>
+            <div class="item">sample</div>
+            <div class="item">sample</div>
+            <div class="item">sample</div>
+        </div>
+    </body>
+</html>

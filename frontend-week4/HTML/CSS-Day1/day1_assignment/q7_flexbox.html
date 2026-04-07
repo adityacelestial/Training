@@ -1,0 +1,81 @@
+<!-- Q7. Responsive Navigation Bar 
+Topics: Flexbox, justify-content, align-items, flex-wrap, Responsive 
+Problem Statement: 
+Build a responsive navigation bar using only Flexbox. On desktop (>768px): the logo is on the 
+left, navigation links are centered, and a "Sign Up" button is on the right. On mobile (≤768px): all 
+items stack vertically, centered. The nav links must wrap if there are too many for one row. 
+Desktop Layout: 
+[Logo]     [Home] [About] [Services] [Blog] [Contact]     [Sign Up] 
+Mobile Layout: 
+[Logo] 
+[Home] 
+[About] 
+[Services] 
+[Blog] 
+[Contact] 
+[Sign Up] 
+Constraints: 
+• Use display: flex on the nav container 
+• Use justify-content: space-between for desktop layout 
+• Use flex-wrap: wrap for link overflow handling 
+• Use a media query at 768px to switch to column layout 
+• Links must have hover effects (color change + underline transition) 
+• No JavaScript — CSS/HTML only  -->
+
+<html>
+    <head>
+        <title>Flexbox</title>
+        <style>
+            .items a:hover{
+                color:yellow;
+                text-decoration:underline;
+                cursor:pointer;
+
+            }
+            @media(min-width:769px) {
+                .navbar {
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                }
+                .items {
+                    display:flex;
+                    flex-wrap:wrap;
+                    gap:10px;
+                }
+            }
+            @media(max-width:768px) {
+                .navbar {
+                    display:flex;
+                    flex-direction:column;
+                    align-items:center;
+
+                }
+                .items{
+                    display:flex;
+                    flex-direction:column;
+                    gap:10px;
+                    margin:5px;
+
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav">
+                <p>Logo</p>
+            </div>
+            <div class="items">
+                <a>Home</a>
+                <a>About</a>
+                <a>Services</a>
+                <a>Blog</a>
+                <a>Contact</a>
+            </div>
+            <div>
+                <button>signup</button>
+            </div>
+        </nav>
+    </body>
+</html>

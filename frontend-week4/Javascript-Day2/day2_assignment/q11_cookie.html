@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q11 — Cookie Manager & Session Tracker</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; padding: 2rem; background: #f5f7fa; max-width: 700px; }
+    h2 { margin: 1.5rem 0 .75rem; color: #1a1a2e; }
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+    button {
+      padding: .5rem 1.1rem; border: none; border-radius: 7px;
+      background: #1a1a2e; color: #fff; cursor: pointer; font-size: .88rem;
+    }
+    button:hover { background: #5b3ff8; }
+    #log {
+      background: #0d1117; color: #e6edf3; font-family: monospace; font-size: .82rem;
+      padding: 1rem; border-radius: 8px; min-height: 180px; max-height: 380px;
+      overflow-y: auto; white-space: pre-wrap;
+    }
+    .ok   { color: #7ee787; }
+    .warn { color: #ffa657; }
+    .inf  { color: #79c0ff; }
+    .session-box {
+      background: #fff; border-radius: 10px; padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07); margin-bottom: 1.5rem;
+      font-size: .92rem;
+    }
+    .session-box p { margin: .3rem 0; }
+    strong { color: #5b3ff8; }
+  </style>
+</head>
+<body>
+  <h1>Q11 — Cookie Manager & Session Tracker</h1>
+
+  <div class="session-box" id="session-box"></div>
+
+  <h2>Part A — Cookie Manager Demo</h2>
+  <div class="controls">
+    <button onclick="demoSet()">set() theme=dark</button>
+    <button onclick="demoGet()">get() theme</button>
+    <button onclick="demoGetAll()">getAll()</button>
+    <button onclick="demoDelete()">delete() theme</button>
+    <button onclick="demoHas()">has() theme</button>
+    <button onclick="logEl.innerHTML=''">Clear Log</button>
+  </div>
+  <div id="log"></div>
+
+  <script>
+    const CookieManager = {
+
+      set(name, value, options = {}) {
+        let cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}`;
+
+        if (options.expires) {
+          const d = new Date();
+          d.setDate(d.getDate() + options.expires);
+          cookie += `; expires=${d.toUTCString()}`;
+        }
+        cookie += `; path=${options.path || '/'}`;
+        if (options.secure)   cookie += '; Secure';
+        if (options.sameSite) cookie += `; SameSite=${options.sameSite}`;
+
+        document.cookie = cookie;
+      },
+
+
+      get(name) {
+        const encodedName = encodeURIComponent(name);
+        const cookies = document.cookie.split(';');
+
+        for (const cookie of cookies) {
+          const eqIdx = cookie.indexOf('=');                  // first = only (value may contain =)
+          const cName = cookie.slice(0, eqIdx).trim();
+          const cVal  = cookie.slice(eqIdx + 1).trim();
+
+          if (cName === encodedName) {
+            return decodeURIComponent(cVal);
+          }
+        }
+        return null;
+      },
+
+      getAll() {
+        const result = {};
+        if (!document.cookie) return result;
+
+        document.cookie.split(';').forEach(cookie => {
+          const eqIdx = cookie.indexOf('=');
+          if (eqIdx === -1) return;
+          const name  = decodeURIComponent(cookie.slice(0, eqIdx).trim());
+          const value = decodeURIComponent(cookie.slice(eqIdx + 1).trim());
+          result[name] = value;
+        });
+        return result;
+      },
+
+
+      delete(name) {
+        document.cookie = `${encodeURIComponent(name)}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+      },
+
+      /** has(name) */
+      has(name) {
+        return this.get(name) !== null;
+      },
+    };
+
+
+    function initSession() {
+      const now = new Date().toLocaleDateString();
+      const EXP = 30; // days
+
+      // Visit count
+      const visits = parseInt(CookieManager.get('sc_visits') || '0', 10) + 1;
+      CookieManager.set('sc_visits', visits, { expires: EXP });
+
+      // First visit
+      if (!CookieManager.has('sc_first')) {
+        CookieManager.set('sc_first', now, { expires: EXP });
+      }
+
+      // Last visit
+      CookieManager.set('sc_last', now, { expires: EXP });
+
+      // Theme default
+      if (!CookieManager.has('sc_theme')) {
+        CookieManager.set('sc_theme', 'light', { expires: EXP });
+      }
+
+      // Render session box
+      const box = document.getElementById('session-box');
+      const data = [
+        `Visit #<strong>${visits}</strong>`,
+        `First visit: <strong>${CookieManager.get('sc_first')}</strong>`,
+        `Last visit: <strong>${CookieManager.get('sc_last')}</strong>`,
+        `Theme preference: <strong>${CookieManager.get('sc_theme')}</strong>`,
+      ];
+      box.innerHTML = data.map(d => `<p>${d}</p>`).join('');
+    }
+
+    /* ── Logger ── */
+    const logEl = document.getElementById('log');
+    function log(msg, cls = '') {
+      const s = document.createElement('span');
+      s.className = cls; s.textContent = msg + '\n';
+      logEl.appendChild(s); logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    /* ── Demo buttons ── */
+    function demoSet() {
+      CookieManager.set('theme', 'dark', { expires: 30, path: '/' });
+      log(`set("theme", "dark", { expires: 30 }) → cookie written`, 'ok');
+      log(`Raw: ${document.cookie}`, 'inf');
+    }
+    function demoGet() {
+      const val = CookieManager.get('theme');
+      log(`get("theme") → ${JSON.stringify(val)}`, val !== null ? 'ok' : 'warn');
+    }
+    function demoGetAll() {
+      log(`getAll() → ${JSON.stringify(CookieManager.getAll(), null, 2)}`, 'ok');
+    }
+    function demoDelete() {
+      CookieManager.delete('theme');
+      log(`delete("theme") → cookie expired`, 'warn');
+      log(`get("theme") after delete → ${CookieManager.get('theme')}`, 'warn');
+    }
+    function demoHas() {
+      log(`has("theme") → ${CookieManager.has('theme')}`, 'inf');
+      log(`has("nonexistent") → ${CookieManager.has('nonexistent')}`, 'inf');
+    }
+
+    initSession();
+  </script>
+</body>
+</html>
